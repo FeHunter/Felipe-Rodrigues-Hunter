@@ -51,7 +51,8 @@ export const projects = [
     kind: 'web',
     status: 'live',
     href: 'https://lalunejessybags.web.app',
-    repository: null,
+    repository: 'FeHunter/JessyBags',
+    repositoryUrl: 'https://github.com/FeHunter/JessyBags',
     stack: ['React', 'Vite', 'JavaScript', 'TypeScript', 'Supabase', 'PostgreSQL'],
     summary: {
       pt: 'E-commerce para uma loja real, com catálogo de produtos e integrações voltadas à operação da loja.',
