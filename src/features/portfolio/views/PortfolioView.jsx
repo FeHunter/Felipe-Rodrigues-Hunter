@@ -41,7 +41,12 @@ function ProjectCard({ project, copy, language }) {
             <span className="quiet-link">{copy.projects.sourcePrivate}</span>
           ) : (
             <a className="text-link" href={project.href} target="_blank" rel="noreferrer">
-              {project.repository ? copy.projects.viewCode : copy.projects.viewProject} <span aria-hidden="true">↗</span>
+              {project.repositoryUrl ? copy.projects.viewProject : project.repository ? copy.projects.viewCode : copy.projects.viewProject} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {project.repositoryUrl && (
+            <a className="text-link" href={project.repositoryUrl} target="_blank" rel="noreferrer">
+              {copy.projects.viewCode} <span aria-hidden="true">↗</span>
             </a>
           )}
           {project.id === 'captureflow' && <a className="text-link case-study-link" href="/Felipe-Rodrigues-Hunter/captureflow/">{language === 'pt' ? 'Site oficial' : 'Official site'} <span aria-hidden="true">→</span></a>}
@@ -49,11 +54,6 @@ function ProjectCard({ project, copy, language }) {
           {project.privacyUrl && <a className="text-link case-study-link" href={project.privacyUrl}>{language === 'pt' ? 'Privacidade e termos' : 'Privacy & terms'} <span aria-hidden="true">→</span></a>}
           {project.id === 'captureflow' && <a className="text-link case-study-link" href={captureFlowPrivacyUrl}>{language === 'pt' ? 'Privacidade' : 'Privacy'} <span aria-hidden="true">→</span></a>}
         </div>
-        {project.id === 'la-lune' && (
-          <a className="quiet-link" href="https://github.com/FeHunter" target="_blank" rel="noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-        )}
       </div>
     </article>
   )
